@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Quest: 50 Levels</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ================= LEVEL PROGRESSION BAR ================= -->
+<div class="progression-bar">
+
+    <div class="progress-fill" id="progress-fill"></div>
+
+    <div class="level-badge" id="level-badge">
+        LEVEL 1
+    </div>
+
+    <!-- Reset Progress -->
+    <button class="btn-reset-progress" id="btn-reset-progress" title="Reset to Level 1">
+        🔄
+    </button>
+
+</div>
+
+
+<!-- ================= SPLASH SCREEN ================= -->
+<div class="splash-screen" id="splash-screen">
+
+    <div class="splash-logo">
+        <span class="word">WORD</span>
+        <span class="quest">SEARCH</span>
+    </div>
+
+    <div class="loading-bar">
+        <div class="loading-fill" id="loading-fill"></div>
+    </div>
+
+    <p class="loading-text">Loading levels...</p>
+
+</div>
+
+
+<!-- ================= LEVEL INTRO SCREEN ================= -->
+<div class="level-intro" id="level-intro">
+
+    <div class="intro-card">
+
+        <h2 class="intro-title" id="intro-title"></h2>
+
+        <p class="intro-desc" id="intro-desc"></p>
+
+        <div class="level-stats">
+
+            <div class="stat-item">
+                <span id="level-time"></span>
+            </div>
+
+            <div class="stat-item">
+                <span id="level-words"></span>
+            </div>
+
+            <div class="stat-item">
+                <span id="level-grid"></span>
+            </div>
+
+        </div>
+
+        <button class="btn-start-level" id="btn-start-level">
+            NEXT
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MAIN GAME ================= -->
+<div class="main-wrapper" id="main-wrapper">
+
+    <!-- Game Header -->
+    <div class="game-header">
+
+        <h1>
+            LEVEL <span id="current-level">1</span>
+        </h1>
+
+        <div class="header-controls">
+
+            <div class="timer-box" id="timer">
+                0s
+            </div>
+
+            <button class="btn-audio" id="btn-audio">
+                🔊
+            </button>
+
+            <button class="btn-pause" id="btn-pause">
+                ⏸️
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Game Content -->
+    <div class="game-content">
+
+        <!-- Word List -->
+        <div class="word-bank" id="word-bank">
+            <h3>WORDS TO FIND</h3>
+        </div>
+
+        <!-- Letter Grid -->
+        <div class="grid-wrapper" id="grid-wrapper">
+            <div class="grid-container" id="grid-container"></div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= LEVEL COMPLETE ================= -->
+<div class="overlay" id="level-complete">
+
+    <div class="overlay-card">
+
+        <div class="complete-icon">
+            🏆
+        </div>
+
+        <h2>LEVEL COMPLETE!</h2>
+
+        <div class="level-results">
+
+            <p>
+                Time Taken: <span id="result-time"></span>
+            </p>
+
+            <p>
+                Accuracy: <span id="result-accuracy"></span>
+            </p>
+
+        </div>
+
+        <button class="btn-next-level" id="btn-next-level">
+            NEXT LEVEL
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= GAME OVER ================= -->
+<div class="overlay" id="game-over">
+
+    <div class="overlay-card">
+
+        <div class="gameover-icon">
+            ☹️
+        </div>
+
+        <h2>LEVEL FAILED</h2>
+
+        <p>You didn't find all words in time!</p>
+
+        <div class="button-container">
+            <button class="btn-retry" id="btn-retry">
+                RETRY LEVEL
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= PAUSE MENU ================= -->
+<div class="overlay" id="pause-menu">
+
+    <div class="overlay-card">
+
+        <h2>GAME PAUSED</h2>
+
+        <button class="btn-resume" id="btn-resume">
+            RESUME
+        </button>
+
+        <button class="btn-restart" id="btn-restart">
+            RESTART LEVEL
+        </button>
+
+        <button class="btn-menu" id="btn-menu">
+            MAIN MENU
+        </button>
+
+        <button class="btn-reset-in-menu" id="btn-reset-in-menu">
+            RESET PROGRESS
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= AUDIO FILES ================= -->
+
+<audio id="bg-music" loop preload="auto">
+    <source src="background.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="drag-sound" preload="auto">
+    <source src="click.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="correct-sound" preload="auto">
+    <source src="dragon-studio-correct-472358.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="wrong-sound" preload="auto">
+    <source src="error.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="win-sound" preload="auto">
+    <source src="win.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="tick-sound" preload="auto">
+    <source src="videoplayback.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="highlight-sound" preload="auto">
+    <source src="highlight.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="combo-sound" preload="auto">
+    <source src="combo.mp3" type="audio/mpeg">
+</audio>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
